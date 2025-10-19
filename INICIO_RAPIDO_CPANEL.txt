@@ -1,0 +1,85 @@
+═══════════════════════════════════════════════════════════
+    🚀 GUÍA RÁPIDA - DESPLIEGUE EN CPANEL 
+═══════════════════════════════════════════════════════════
+
+📌 PASOS RÁPIDOS (5-10 minutos):
+
+1️⃣  CREAR ARCHIVO .ENV
+   - Copia el archivo ".env.example" y renómbralo a ".env"
+   - Cambia el valor de SECRET por algo seguro y aleatorio
+
+2️⃣  COMPRIMIR ARCHIVOS
+   - Selecciona estas carpetas/archivos:
+     ✅ src/
+     ✅ package.json
+     ✅ package-lock.json
+     ✅ .env (el que acabas de crear)
+     ✅ .htaccess
+   - Comprimir en .zip (nombre: nodejs-reportes-app.zip)
+   - ❌ NO incluyas: node_modules, .git, docker-compose.yml
+
+3️⃣  SUBIR A CPANEL
+   - Accede a cPanel > File Manager
+   - Ve a tu directorio (ej: public_html/nodejs-app)
+   - Click en "Upload" y sube el .zip
+   - Click derecho en el .zip > "Extract"
+   - Elimina el .zip después
+
+4️⃣  CONFIGURAR NODE.JS EN CPANEL
+   - En cPanel busca: "Setup Node.js App"
+   - Click "Create Application"
+   - Llena:
+     * Node.js version: v14 o superior
+     * Application mode: Production
+     * Application root: nodejs-app (o donde subiste)
+     * Application startup file: src/index.js
+   - Click "Create"
+
+5️⃣  INSTALAR DEPENDENCIAS (SSH)
+   - Conecta por SSH: ssh tuusuario@tudominio.com
+   - cd public_html/nodejs-app
+   - source /home/tuusuario/nodevenv/[ruta]/bin/activate
+   - npm install --production
+
+6️⃣  INICIAR APLICACIÓN
+   - En cPanel > "Setup Node.js App"
+   - Click "Start" en tu aplicación
+   - ¡Listo!
+
+7️⃣  PROBAR
+   - Abre: https://tudominio.com
+   - Login con: DEMO@gmail.com / 123456
+
+═══════════════════════════════════════════════════════════
+
+📁 ARCHIVOS CREADOS PARA TI:
+
+✅ .env.example - Plantilla de variables de entorno
+✅ .htaccess - Configuración de redirección
+✅ INSTRUCCIONES_CPANEL.md - Guía completa paso a paso
+✅ RESUMEN_ARCHIVOS_SUBIR.md - Lista de qué subir
+✅ package.json - Actualizado para producción
+
+═══════════════════════════════════════════════════════════
+
+⚠️  IMPORTANTE ANTES DE SUBIR:
+
+1. Crea el archivo .env desde .env.example
+2. Cambia el SECRET en .env por algo aleatorio
+3. NO subas node_modules/
+4. Verifica que tu BD ya esté configurada (✅ ya la tienes)
+
+═══════════════════════════════════════════════════════════
+
+❓ ¿PROBLEMAS?
+
+Lee el archivo: INSTRUCCIONES_CPANEL.md
+Sección: "SOLUCIÓN DE PROBLEMAS COMUNES"
+
+═══════════════════════════════════════════════════════════
+
+🎯 PESO TOTAL A SUBIR: ~2-5 MB (sin node_modules)
+
+⏱️  TIEMPO ESTIMADO: 5-10 minutos
+
+═══════════════════════════════════════════════════════════

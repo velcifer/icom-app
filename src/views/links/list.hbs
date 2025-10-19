@@ -1,0 +1,2151 @@
+<!-- Navegación lateral -->
+<div>
+  <input type="checkbox" id="btn-nav">
+  <label for="btn-nav" class="btn-nav">
+    <i class="fas fa-bars"></i>
+    <span>Menu</span>
+  </label>
+  <nav>
+    <ul class="navigation">
+      <li class="nav-item"><a class="nav-link active" href="/links"><i class="fas fa-home"></i> Inicio</a></li>
+      <li class="nav-item"><a class="nav-link" href="/profile"><i class="fas fa-address-book"></i> Usuario</a></li>
+      <li class="nav-item"><a class="nav-link" href="/links"><i class="fas fa-address-book"></i> Ver Reportes</a></li>
+      <li class="nav-item"><a class="nav-link" href="/links/add"><i class="fas fa-edit"></i> Crear un Reporte</a></li>
+      <li class="nav-item"><a class="nav-link" href="/links/Inicio"><i class="fas fa-cube"></i> Generar Cubo</a></li>
+      <li class="nav-item"><a class="nav-link" href="/logout"><i class="fas fa-cog"></i> Soporte</a></li>
+      <li class="nav-item"><a class="nav-link" href="/signup"><i class="fas fa-cogs"></i> Configuración</a></li>
+      <li><a href="/logout" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </nav>
+</div>
+
+<!-- Contenedor principal -->
+<div class="container p-4">
+  <!-- Header con título -->
+  <div class="header-section mb-4">
+    <div class="header-content">
+      <h1 class="main-title">
+        <i class="fas fa-chart-line"></i>
+        Dashboard de Reportes
+      </h1>
+      <p class="subtitle">Gestiona y analiza todos tus reportes en un solo lugar</p>
+    </div>
+  </div>
+
+  <!-- Filtros mejorados -->
+  <div class="filters-section mb-4">
+    <div class="filters-card">
+      <div class="filters-header">
+        <i class="fas fa-filter"></i>
+        <h3>Filtros de Búsqueda</h3>
+      </div>
+      <div class="filters-content">
+        <div class="row g-3">
+          <div class="col-md-3">
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="fas fa-search"></i>
+              </span>
+              <input type="text" id="searchInput" class="form-control" placeholder="Buscar por título o descripción">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="fas fa-tag"></i>
+              </span>
+              <select id="filterCategoria" class="form-select">
+                <option value="" style="background-color: #ffffff; color: #495057;">Todas las categorías</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="fas fa-calendar"></i>
+              </span>
+              <input type="date" id="filterFecha" class="form-control">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="fas fa-user"></i>
+              </span>
+              <input type="text" id="filterUsuario" class="form-control" placeholder="Buscar por usuario">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botones de acción mejorados -->
+  <div class="actions-section mb-4">
+    <div class="actions-card">
+      <div class="row g-3">
+        <div class="col-md-3">
+          <button type="button" class="btn btn-primary btn-lg btn-action" data-bs-toggle="modal" data-bs-target="#modalCrearReporte">
+            <i class="fas fa-plus-circle"></i>
+            <span>Crear Reporte</span>
+          </button>
+        </div>
+        <div class="col-md-3">
+          <button id="btnExportExcel" class="btn btn-success btn-lg btn-action">
+            <i class="fas fa-file-excel"></i>
+            <span>Exportar Excel</span>
+          </button>
+        </div>
+        <div class="col-md-3">
+          <button id="btnExportPDF" class="btn btn-danger btn-lg btn-action">
+            <i class="fas fa-file-pdf"></i>
+            <span>Exportar PDF</span>
+          </button>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-info btn-lg btn-action" onclick="actualizarGrafico()">
+            <i class="fas fa-chart-bar"></i>
+            <span>Actualizar Gráfico</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabla mejorada -->
+  <div class="table-section mb-4">
+    <div class="table-card">
+      <div class="table-header">
+        <h3><i class="fas fa-table"></i> Lista de Reportes</h3>
+        <div class="table-stats">
+          <span class="stat-item">
+            <i class="fas fa-file-alt"></i>
+            <span id="totalReportes">0</span> reportes
+          </span>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover" id="tablaReportes">
+          <thead>
+            <tr>
+              <th><i class="fas fa-hashtag"></i> #</th>
+              <th><i class="fas fa-heading"></i> Título</th>
+              <th><i class="fas fa-link"></i> URL</th>
+              <th><i class="fas fa-align-left"></i> Descripción</th>
+              <th><i class="fas fa-tag"></i> Categoría</th>
+              <th><i class="fas fa-user"></i> Usuario</th>
+              <th><i class="fas fa-calendar"></i> Fecha</th>
+              <th><i class="fas fa-cogs"></i> Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaBody">
+            {{#each links}}
+            <tr class="reporte-fila" data-categoria="{{nomCategoria}}" data-fecha="{{created_at}}" data-usuario="{{user_id}}">
+              <td class="text-center">
+                <span class="badge bg-secondary">{{@index}}</span>
+              </td>
+              <td>
+                <div class="title-cell">
+                  <i class="fas fa-file-alt text-primary"></i>
+                  <span class="title-text">{{title}}</span>
+                </div>
+              </td>
+              <td>
+                <button class="btn btn-sm btn-outline-primary btn-view-report" onclick="abrirEnModal('{{url}}'); return false;" title="Ver reporte en pantalla completa">
+                  <i class="fas fa-search-plus"></i> Ver
+                </button>
+              </td>
+              <td>
+                <div class="description-cell">
+                  <span class="description-text">{{description}}</span>
+                </div>
+              </td>
+              <td>
+                <span class="badge bg-info">{{nomCategoria}}</span>
+              </td>
+              <td>
+                <div class="user-cell">
+                  <i class="fas fa-user-circle text-success"></i>
+                  <span>{{user_id}}</span>
+                </div>
+              </td>
+              <td>
+                <div class="date-cell">
+                  <i class="fas fa-clock text-muted"></i>
+                  <span>{{created_at}}</span>
+                </div>
+              </td>
+              <td>
+                <div class="actions-cell">
+                  <button class="btn btn-sm btn-outline-danger me-1" 
+                          onclick="confirmarEliminacion({{id}}, '{{title}}')"
+                          type="button">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                  <button class="btn btn-sm btn-outline-warning" 
+                          onclick="abrirModalEdicion({{id}}, '{{title}}', '{{description}}', '{{url}}', '{{nomCategoria}}')"
+                          type="button">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+      <nav class="pagination-section">
+        <ul class="pagination justify-content-center" id="paginacionTabla"></ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Panel estadístico mejorado -->
+  <div class="stats-section">
+    <div class="stats-card">
+      <div class="stats-header">
+        <h3><i class="fas fa-chart-pie"></i> Análisis por Categorías</h3>
+        <p>Distribución de reportes según su categoría</p>
+      </div>
+      <div class="stats-content">
+        <div class="row">
+          <div class="col-md-8">
+            <div class="chart-container">
+              <canvas id="graficoCategorias"></canvas>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="stats-summary">
+              <div class="summary-item">
+                <div class="summary-icon">
+                  <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="summary-content">
+                  <h4 id="totalCategorias">0</h4>
+                  <p>Total Categorías</p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <div class="summary-icon">
+                  <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="summary-content">
+                  <h4 id="totalReportesGrafico">0</h4>
+                  <p>Total Reportes</p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <div class="summary-icon">
+                  <i class="fas fa-star"></i>
+                </div>
+                <div class="summary-content">
+                  <h4 id="categoriaMasPopular">-</h4>
+                  <p>Categoría Más Popular</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal mejorado con controles de tamaño -->
+<div class="modal fade" id="popupModal" tabindex="-1">
+  <div class="modal-dialog modal-fullscreen">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title-section">
+          <h5 class="modal-title">
+            <i class="fas fa-external-link-alt"></i>
+            Visualización del Reporte
+          </h5>
+                      <div class="modal-controls">
+              <button type="button" class="btn btn-sm btn-outline-secondary me-2" id="btnMinimize" title="Minimizar">
+                <i class="fas fa-window-minimize"></i>
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-primary me-2" id="btnMaximize" title="Maximizar">
+                <i class="fas fa-expand"></i>
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-info me-2" id="btnRefresh" title="Actualizar">
+                <i class="fas fa-sync-alt"></i>
+              </button>
+            </div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="iframe-container">
+          <iframe id="iframeModal" width="100%" height="100%" frameborder="0"></iframe>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-info">
+          <span class="current-url" id="currentUrl">URL del reporte</span>
+        </div>
+        <div class="modal-footer-actions">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="fas fa-times me-1"></i>Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de confirmación de eliminación -->
+<div class="modal fade" id="modalConfirmacion" tabindex="-1" aria-labelledby="modalConfirmacionLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-header border-bottom border-secondary">
+        <h5 class="modal-title" id="modalConfirmacionLabel">
+          <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+          Confirmar Eliminación
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-warning" role="alert">
+          <i class="fas fa-exclamation-circle me-2"></i>
+          ¡Atención! Esta acción es irreversible.
+        </div>
+        <p id="mensajeConfirmacion"></p>
+      </div>
+      <div class="modal-footer border-top border-secondary">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+          <i class="fas fa-times me-2"></i>Cancelar
+        </button>
+        <button type="button" class="btn btn-danger" id="btnConfirmarEliminacion">
+          <i class="fas fa-trash me-2"></i>Eliminar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal Crear Reporte -->
+<div class="modal fade" id="modalCrearReporte" tabindex="-1" aria-labelledby="modalCrearReporteLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-header border-bottom border-secondary">
+        <h5 class="modal-title" id="modalCrearReporteLabel">
+          <i class="fas fa-plus-circle me-2"></i> Crear Nuevo Reporte
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body px-4 py-4">
+        <form id="formCrearReporte" method="POST" action="/links/add">
+          <div class="mb-4">
+            <label for="title" class="form-label">
+              <i class="fas fa-heading me-2"></i> Título
+            </label>
+            <input 
+              type="text" 
+              class="form-control bg-dark text-white border-secondary" 
+              id="title" 
+              name="title" 
+              placeholder="Ingrese el título del reporte"
+              required
+            >
+          </div>
+          
+          <div class="mb-4">
+            <label for="nomCategoria" class="form-label">
+              <i class="fas fa-tag me-2"></i> Categoría
+              <small class="text-muted" id="categoriasCount"></small>
+            </label>
+            <select 
+              class="form-control bg-dark text-white border-secondary select-categorias" 
+              id="nomCategoria" 
+              name="nomCategoria" 
+              required
+            >
+              <option value="" style="background-color: #343a40; color: #adb5bd;">Cargando categorías...</option>
+            </select>
+          </div>
+          
+          <div class="mb-4">
+            <label for="url" class="form-label">
+              <i class="fas fa-link me-2"></i> URL
+            </label>
+            <input 
+              type="url" 
+              class="form-control bg-dark text-white border-secondary" 
+              id="url" 
+              name="url" 
+              placeholder="https://ejemplo.com"
+              required
+            >
+          </div>
+          
+          <div class="mb-4">
+            <label for="description" class="form-label">
+              <i class="fas fa-align-left me-2"></i> Descripción
+            </label>
+            <textarea 
+              class="form-control bg-dark text-white border-secondary" 
+              id="description" 
+              name="description" 
+              rows="4" 
+              placeholder="Ingrese una descripción detallada del reporte"
+              required
+            ></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer border-top border-secondary">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+          <i class="fas fa-times me-2"></i> Cancelar
+        </button>
+        <button type="button" class="btn btn-success px-4" onclick="submitForm('formCrearReporte')">
+          <i class="fas fa-save me-2"></i> Guardar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Editar Reporte -->
+<div class="modal fade" id="modalEditarReporte" tabindex="-1" aria-labelledby="modalEditarReporteLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalEditarReporteLabel">
+          <i class="fas fa-edit"></i> Editar Reporte
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="formEditarReporte" method="POST">
+          <div class="mb-3">
+            <label for="editTitle" class="form-label">
+              <i class="fas fa-heading"></i> Título
+            </label>
+            <input type="text" class="form-control" id="editTitle" name="title" required>
+          </div>
+          
+          <div class="mb-3">
+            <label for="editNomCategoria" class="form-label">
+              <i class="fas fa-tag"></i> Categoría
+            </label>
+            <select class="form-control select-categorias" id="editNomCategoria" name="nomCategoria" required>
+              <option value="" style="background-color: #ffffff; color: #495057;">Cargando categorías...</option>
+            </select>
+          </div>
+          
+          <div class="mb-3">
+            <label for="editUrl" class="form-label">
+              <i class="fas fa-link"></i> URL
+            </label>
+            <input type="url" class="form-control" id="editUrl" name="url" required>
+          </div>
+          
+          <div class="mb-3">
+            <label for="editDescription" class="form-label">
+              <i class="fas fa-align-left"></i> Descripción
+            </label>
+            <textarea class="form-control" id="editDescription" name="description" rows="3" required></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          <i class="fas fa-times"></i> Cancelar
+        </button>
+        <button type="button" class="btn btn-success" onclick="submitForm('formEditarReporte')">
+          <i class="fas fa-save"></i> Guardar Cambios
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- SheetJS para exportar Excel -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<!-- jsPDF y autoTable para exportar PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.6/jspdf.plugin.autotable.min.js"></script>
+
+<script>
+// Variables globales para los modales
+let reporteAEliminarId = null;
+let modalConfirmacionBS = null;
+let modalEdicionBS = null;
+
+// Inicialización de componentes y eventos
+document.addEventListener('DOMContentLoaded', function() {
+  // Inicializar los modales de Bootstrap
+  const modalConfirmacion = document.getElementById('modalConfirmacion');
+  const modalEdicion = document.getElementById('modalEditarReporte');
+  
+  if (modalConfirmacion) {
+  modalConfirmacionBS = new bootstrap.Modal(modalConfirmacion);
+  }
+  
+  if (modalEdicion) {
+  modalEdicionBS = new bootstrap.Modal(modalEdicion);
+  }
+
+  // Configurar el botón de confirmación de eliminación
+  const btnConfirmarEliminacion = document.getElementById('btnConfirmarEliminacion');
+  if (btnConfirmarEliminacion) {
+    btnConfirmarEliminacion.addEventListener('click', function() {
+      eliminarReporte();
+      if (modalConfirmacionBS) {
+      modalConfirmacionBS.hide();
+      }
+    });
+  }
+});
+
+// Función para enviar formularios
+async function submitForm(formId) {
+  const form = document.getElementById(formId);
+  const formData = new FormData(form);
+  const data = {};
+  formData.forEach((value, key) => data[key] = value);
+
+  try {
+    const response = await fetch(form.action, {
+      method: form.method,
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(data)
+    });
+
+    if (response.redirected) {
+      window.location.href = response.url;
+    } else if (!response.ok) {
+      throw new Error('Error en la petición');
+    } else {
+      location.reload();
+    }
+  } catch (error) {
+    console.error('Error:', error);
+    alert('Ha ocurrido un error. Por favor, inténtalo de nuevo.');
+  }
+}
+
+// Función para abrir el modal de edición
+async function abrirModalEdicion(id, titulo, descripcion, url, categoria) {
+  document.getElementById('formEditarReporte').action = `/links/edit/${id}`;
+  document.getElementById('editTitle').value = titulo;
+  document.getElementById('editDescription').value = descripcion;
+  document.getElementById('editUrl').value = url;
+  
+  // Cargar categorías primero
+  await cargarCategoriasEnDropdown();
+  
+  // Luego seleccionar la categoría actual
+  const selectCategoria = document.getElementById('editNomCategoria');
+  if (selectCategoria) {
+    selectCategoria.value = categoria;
+  }
+  
+  const modal = new bootstrap.Modal(document.getElementById('modalEditarReporte'));
+  modal.show();
+}
+
+// Función para mostrar el modal de confirmación de eliminación
+function confirmarEliminacion(id, titulo) {
+  reporteAEliminarId = id;
+  const mensaje = `¿Estás seguro de que deseas eliminar el reporte: "${titulo}"?`;
+  document.getElementById('mensajeConfirmacion').textContent = mensaje;
+  
+  const modal = new bootstrap.Modal(document.getElementById('modalConfirmacion'));
+  modal.show();
+}
+
+// Función para realizar la eliminación
+function eliminarReporte() {
+  if (reporteAEliminarId) {
+    window.location.href = `/links/delete/${reporteAEliminarId}`;
+  }
+}
+
+function abrirEnModal(url) {
+  document.getElementById("iframeModal").src = url;
+  document.getElementById("currentUrl").textContent = url;
+  const modal = new bootstrap.Modal(document.getElementById('popupModal'));
+  modal.show();
+  
+  // Configurar controles del modal
+  setupModalControls(url);
+}
+
+function setupModalControls(url) {
+  const modal = document.getElementById('popupModal');
+  const modalDialog = modal.querySelector('.modal-dialog');
+  const btnMinimize = document.getElementById('btnMinimize');
+  const btnMaximize = document.getElementById('btnMaximize');
+  const btnRefresh = document.getElementById('btnRefresh');
+  const iframe = document.getElementById('iframeModal');
+  
+  // Estado del modal
+  let isMaximized = true;
+  let originalSize = null;
+  
+  // Función para minimizar
+  btnMinimize.addEventListener('click', function() {
+    if (isMaximized) {
+      modalDialog.classList.remove('modal-fullscreen');
+      modalDialog.classList.add('modal-xl');
+      isMaximized = false;
+      btnMaximize.innerHTML = '<i class="fas fa-expand"></i>';
+      btnMaximize.title = 'Maximizar';
+    }
+  });
+  
+  // Función para maximizar
+  btnMaximize.addEventListener('click', function() {
+    if (!isMaximized) {
+      modalDialog.classList.remove('modal-xl');
+      modalDialog.classList.add('modal-fullscreen');
+      isMaximized = true;
+      btnMaximize.innerHTML = '<i class="fas fa-compress"></i>';
+      btnMaximize.title = 'Restaurar';
+    }
+  });
+  
+  // Función para actualizar
+  btnRefresh.addEventListener('click', function() {
+    iframe.src = iframe.src;
+    btnRefresh.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+    setTimeout(() => {
+      btnRefresh.innerHTML = '<i class="fas fa-sync-alt"></i>';
+    }, 1000);
+  });
+  
+  // Evento cuando el iframe carga
+  iframe.addEventListener('load', function() {
+    btnRefresh.innerHTML = '<i class="fas fa-sync-alt"></i>';
+  });
+  
+  // Evento cuando hay error en el iframe
+  iframe.addEventListener('error', function() {
+    btnRefresh.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+  });
+}
+
+function exportarExcel() {
+  try {
+    // Verificar que XLSX esté cargado
+    if (typeof XLSX === 'undefined') {
+      alert('Error: La librería XLSX no se cargó correctamente. Por favor recarga la página.');
+      return;
+    }
+
+    // Mostrar mensaje de carga
+    const btnExcel = document.getElementById('btnExportExcel');
+    if (!btnExcel) return;
+    
+    const originalHTML = btnExcel.innerHTML;
+    btnExcel.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generando...';
+    btnExcel.disabled = true;
+
+    // Preparar los datos
+    const data = [];
+    
+    // Título y fecha
+    data.push(['📊 REPORTE DE DASHBOARD']);
+    data.push(['Generado el: ' + new Date().toLocaleString('es-PE')]);
+    data.push([]); // Fila vacía
+    
+    // Encabezados
+    data.push(['#', 'Título', 'Descripción', 'Categoría', 'Usuario', 'Fecha', 'URL']);
+    
+    // Obtener filas visibles
+    const filas = document.querySelectorAll('.reporte-fila');
+    let contador = 0;
+    
+    filas.forEach((fila) => {
+      // Saltar filas ocultas
+      if (fila.style.display === 'none') return;
+      
+      contador++;
+    const cols = fila.children;
+      
+      // Extraer URL del botón Ver
+      let url = '';
+      const btnView = fila.querySelector('.btn-view-report');
+      if (btnView) {
+        const onclickAttr = btnView.getAttribute('onclick');
+        if (onclickAttr) {
+          const match = onclickAttr.match(/'([^']+)'/);
+          if (match) url = match[1];
+        }
+      }
+      
+      data.push([
+        contador,
+        cols[1] ? cols[1].innerText.trim() : '',
+        cols[3] ? cols[3].innerText.trim() : '',
+        cols[4] ? cols[4].innerText.trim() : '',
+        cols[5] ? cols[5].innerText.trim() : '',
+        cols[6] ? cols[6].innerText.trim() : '',
+        url
+    ]);
+  });
+
+    // Crear libro y hoja
+  const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.aoa_to_sheet(data);
+
+    // Configurar anchos de columna
+    ws['!cols'] = [
+      { wch: 5 },   // #
+      { wch: 25 },  // Título
+      { wch: 40 },  // Descripción
+      { wch: 15 },  // Categoría
+      { wch: 12 },  // Usuario
+      { wch: 25 },  // Fecha
+      { wch: 50 }   // URL
+    ];
+
+    // Combinar celdas del título
+    if (!ws['!merges']) ws['!merges'] = [];
+    ws['!merges'].push(
+      { s: { r: 0, c: 0 }, e: { r: 0, c: 6 } }, // Título
+      { s: { r: 1, c: 0 }, e: { r: 1, c: 6 } }  // Fecha
+    );
+
+    // Agregar hoja al libro
+  XLSX.utils.book_append_sheet(wb, ws, 'Reportes');
+
+    // Generar archivo
+    const filename = 'reportes_' + new Date().getTime() + '.xlsx';
+    XLSX.writeFile(wb, filename);
+
+    // Restaurar botón
+    setTimeout(() => {
+      btnExcel.innerHTML = originalHTML;
+      btnExcel.disabled = false;
+      if (typeof showNotification === 'function') {
+        showNotification('✅ Excel generado exitosamente', 'success');
+      }
+    }, 500);
+
+  } catch (error) {
+    console.error('Error al generar Excel:', error);
+    alert('Error al generar el archivo Excel: ' + error.message);
+    
+    const btnExcel = document.getElementById('btnExportExcel');
+    if (btnExcel) {
+      btnExcel.innerHTML = '<i class="fas fa-file-excel"></i><span>Exportar Excel</span>';
+      btnExcel.disabled = false;
+    }
+  }
+}
+
+function exportarPDF() {
+  try {
+    // Verificar que jsPDF esté cargado
+    if (typeof window.jspdf === 'undefined') {
+      alert('Error: La librería jsPDF no se cargó correctamente. Por favor recarga la página.');
+      return;
+    }
+
+    // Mostrar mensaje de carga
+    const btnPDF = document.getElementById('btnExportPDF');
+    if (!btnPDF) return;
+    
+    const originalHTML = btnPDF.innerHTML;
+    btnPDF.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generando...';
+    btnPDF.disabled = true;
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF('l', 'mm', 'a4'); // landscape (horizontal)
+
+    // Colores
+    const primaryColor = [78, 115, 223];
+    const headerBg = [102, 126, 234];
+    const headerText = [255, 255, 255];
+
+    // Encabezado con fondo de color
+    doc.setFillColor(...primaryColor);
+    doc.rect(0, 0, 297, 35, 'F');
+    
+    // Título
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(22);
+    doc.setFont(undefined, 'bold');
+    doc.text('Dashboard de Reportes', 148.5, 15, { align: 'center' });
+    
+    // Fecha
+    doc.setFontSize(10);
+    doc.setFont(undefined, 'normal');
+    doc.text('Generado el: ' + new Date().toLocaleString('es-PE'), 148.5, 25, { align: 'center' });
+
+    // Obtener datos de las filas visibles
+    const filas = document.querySelectorAll('.reporte-fila');
+    const tableData = [];
+    let contador = 0;
+    
+    filas.forEach((fila) => {
+      if (fila.style.display === 'none') return;
+      
+      contador++;
+      const cols = fila.children;
+      
+      // Obtener texto de cada columna de forma segura
+      const titulo = cols[1] ? cols[1].innerText.trim() : '';
+      const descripcion = cols[3] ? cols[3].innerText.trim() : '';
+      const categoria = cols[4] ? cols[4].innerText.trim() : '';
+      const usuario = cols[5] ? cols[5].innerText.trim() : '';
+      const fecha = cols[6] ? cols[6].innerText.trim() : '';
+      
+      // Limitar longitud de descripción
+      const descripcionCorta = descripcion.length > 50 
+        ? descripcion.substring(0, 50) + '...' 
+        : descripcion;
+      
+      tableData.push([
+        contador.toString(),
+        titulo,
+        descripcionCorta,
+        categoria,
+        usuario,
+        fecha
+      ]);
+    });
+
+    // Crear tabla con autoTable
+    doc.autoTable({
+      startY: 40,
+      head: [['#', 'Título', 'Descripción', 'Categoría', 'Usuario', 'Fecha']],
+      body: tableData,
+      theme: 'grid',
+      headStyles: {
+        fillColor: headerBg,
+        textColor: headerText,
+        fontSize: 11,
+        fontStyle: 'bold',
+        halign: 'center',
+        valign: 'middle',
+        cellPadding: 4
+      },
+      bodyStyles: {
+        fontSize: 9,
+        cellPadding: 3,
+        valign: 'middle'
+      },
+      alternateRowStyles: {
+        fillColor: [248, 249, 252]
+      },
+      columnStyles: {
+        0: { cellWidth: 15, halign: 'center' },
+        1: { cellWidth: 50 },
+        2: { cellWidth: 70 },
+        3: { cellWidth: 30, halign: 'center', fontStyle: 'bold', textColor: [54, 185, 204] },
+        4: { cellWidth: 25, halign: 'center' },
+        5: { cellWidth: 40 }
+      },
+      margin: { top: 40, right: 10, bottom: 20, left: 10 },
+      didDrawPage: function(data) {
+        // Pie de página con número de página
+        const pageCount = doc.internal.getNumberOfPages();
+        const pageSize = doc.internal.pageSize;
+        const pageHeight = pageSize.height ? pageSize.height : pageSize.getHeight();
+        
+        doc.setFontSize(8);
+        doc.setTextColor(150);
+        
+        // Número de página a la izquierda
+        doc.text(
+          'Página ' + data.pageNumber + ' de ' + pageCount,
+          data.settings.margin.left,
+          pageHeight - 10
+        );
+        
+        // Información del sistema a la derecha
+        doc.text(
+          'Dashboard de Reportes - Sistema de Gestion',
+          pageSize.width - data.settings.margin.right,
+          pageHeight - 10,
+          { align: 'right' }
+        );
+      }
+    });
+
+    // Guardar el PDF
+    const filename = 'reportes_' + new Date().getTime() + '.pdf';
+    doc.save(filename);
+
+    // Restaurar botón
+    setTimeout(() => {
+      btnPDF.innerHTML = originalHTML;
+      btnPDF.disabled = false;
+      if (typeof showNotification === 'function') {
+        showNotification('✅ PDF generado exitosamente', 'success');
+      }
+    }, 500);
+
+  } catch (error) {
+    console.error('Error al generar PDF:', error);
+    alert('Error al generar el archivo PDF: ' + error.message);
+    
+    const btnPDF = document.getElementById('btnExportPDF');
+    if (btnPDF) {
+      btnPDF.innerHTML = '<i class="fas fa-file-pdf"></i><span>Exportar PDF</span>';
+      btnPDF.disabled = false;
+    }
+  }
+}
+
+// Función auxiliar para mostrar notificaciones
+function showNotification(message, type) {
+  const notification = document.createElement('div');
+  notification.style.cssText = `
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    background: ${type === 'success' ? '#1cc88a' : '#e74a3b'};
+    color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    z-index: 9999;
+    font-weight: 500;
+    animation: slideIn 0.3s ease-out;
+  `;
+  notification.textContent = message;
+  document.body.appendChild(notification);
+  
+  setTimeout(() => {
+    notification.style.animation = 'slideOut 0.3s ease-out';
+    setTimeout(() => notification.remove(), 300);
+  }, 3000);
+}
+
+function paginarFilas(filas, pagina, porPagina) {
+  filas.forEach((f, i) => {
+    f.style.display = (i >= (pagina - 1) * porPagina && i < pagina * porPagina) ? '' : 'none';
+  });
+}
+
+function renderizarPaginacion(total, porPagina) {
+  const contenedor = document.getElementById('paginacionTabla');
+  contenedor.innerHTML = '';
+  const totalPaginas = Math.ceil(total / porPagina);
+  
+  if (totalPaginas > 1) {
+    for (let i = 1; i <= totalPaginas; i++) {
+      const li = document.createElement('li');
+      li.className = 'page-item';
+      const a = document.createElement('a');
+      a.className = 'page-link';
+      a.href = '#';
+      a.innerText = i;
+      a.onclick = (e) => {
+        e.preventDefault();
+        paginarFilas(filasVisibles, i, porPagina);
+      };
+      li.appendChild(a);
+      contenedor.appendChild(li);
+    }
+  }
+}
+
+let filasVisibles = [];
+
+function filtrarTabla() {
+  const texto = document.getElementById('searchInput').value.toLowerCase();
+  const categoria = document.getElementById('filterCategoria').value;
+  const fecha = document.getElementById('filterFecha').value;
+  const usuario = document.getElementById('filterUsuario').value.toLowerCase();
+  const filas = Array.from(document.querySelectorAll('.reporte-fila'));
+  const conteoCategorias = {};
+
+  filasVisibles = filas.filter(fila => {
+    const titulo = fila.children[1].innerText.toLowerCase();
+    const descripcion = fila.children[3].innerText.toLowerCase();
+    const cat = fila.dataset.categoria;
+    const fechaCreacion = fila.dataset.fecha;
+    const user = fila.dataset.usuario.toLowerCase();
+
+    const coincideTexto = titulo.includes(texto) || descripcion.includes(texto);
+    const coincideCategoria = !categoria || cat === categoria;
+    const coincideFecha = !fecha || fechaCreacion.startsWith(fecha);
+    const coincideUsuario = !usuario || user.includes(usuario);
+
+    const visible = coincideTexto && coincideCategoria && coincideFecha && coincideUsuario;
+    fila.style.display = visible ? '' : 'none';
+
+    if (visible) conteoCategorias[cat] = (conteoCategorias[cat] || 0) + 1;
+    return visible;
+  });
+
+  actualizarGrafico(conteoCategorias);
+  actualizarEstadisticas(conteoCategorias);
+  paginarFilas(filasVisibles, 1, 10);
+  renderizarPaginacion(filasVisibles.length, 10);
+}
+
+function actualizarEstadisticas(data) {
+  const totalReportes = Object.values(data).reduce((a, b) => a + b, 0);
+  const totalCategorias = Object.keys(data).length;
+  const categoriaMasPopular = Object.keys(data).reduce((a, b) => data[a] > data[b] ? a : b, '');
+  
+  document.getElementById('totalReportes').textContent = totalReportes;
+  document.getElementById('totalReportesGrafico').textContent = totalReportes;
+  document.getElementById('totalCategorias').textContent = totalCategorias;
+  document.getElementById('categoriaMasPopular').textContent = categoriaMasPopular || '-';
+}
+
+function actualizarGrafico(data) {
+  const ctx = document.getElementById('graficoCategorias').getContext('2d');
+  if (window.grafico) window.grafico.destroy();
+  
+  const colors = [
+    'rgba(54, 162, 235, 0.8)',
+    'rgba(255, 99, 132, 0.8)',
+    'rgba(255, 205, 86, 0.8)',
+    'rgba(75, 192, 192, 0.8)',
+    'rgba(153, 102, 255, 0.8)',
+    'rgba(255, 159, 64, 0.8)'
+  ];
+
+  window.grafico = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: Object.keys(data),
+      datasets: [{
+        label: 'Cantidad por categoría',
+        data: Object.values(data),
+        backgroundColor: colors.slice(0, Object.keys(data).length),
+        borderColor: colors.slice(0, Object.keys(data).length).map(c => c.replace('0.8', '1')),
+        borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            padding: 20,
+            usePointStyle: true,
+            font: {
+              size: 12
+            }
+          }
+        },
+        tooltip: {
+          backgroundColor: 'rgba(0, 0, 0, 0.8)',
+          titleColor: '#fff',
+          bodyColor: '#fff',
+          borderColor: '#007bff',
+          borderWidth: 1
+        }
+      },
+      animation: {
+        animateRotate: true,
+        animateScale: true
+      }
+    }
+  });
+}
+
+// Función para cargar categorías desde la BD dinámicamente
+async function cargarCategoriasEnDropdown() {
+  try {
+    const response = await fetch('/categorias/listar');
+    const categorias = await response.json();
+    
+    console.log('📊 Categorías cargadas desde BD:', categorias);
+    
+    // Cargar en el dropdown de crear reporte
+    const selectCrear = document.getElementById('nomCategoria');
+    if (selectCrear) {
+      selectCrear.innerHTML = '<option value="" style="background-color: #343a40; color: #adb5bd;">Seleccione una categoría</option>';
+      categorias.forEach(categoria => {
+        const option = document.createElement('option');
+        option.value = categoria.nomCategoria;
+        option.textContent = categoria.nomCategoria;
+        option.style.backgroundColor = '#343a40';
+        option.style.color = '#ffffff';
+        selectCrear.appendChild(option);
+      });
+    }
+    
+    // Cargar en el dropdown de editar reporte
+    const selectEditar = document.getElementById('editNomCategoria');
+    if (selectEditar) {
+      const valorActual = selectEditar.value;
+      selectEditar.innerHTML = '<option value="" style="background-color: #ffffff; color: #495057;">Seleccione una categoría</option>';
+      categorias.forEach(categoria => {
+        const option = document.createElement('option');
+        option.value = categoria.nomCategoria;
+        option.textContent = categoria.nomCategoria;
+        option.style.backgroundColor = '#ffffff';
+        option.style.color = '#212529';
+        if (categoria.nomCategoria === valorActual) {
+          option.selected = true;
+        }
+        selectEditar.appendChild(option);
+      });
+    }
+    
+    // Cargar en el filtro de categorías
+    const selectFiltro = document.getElementById('filterCategoria');
+    if (selectFiltro) {
+      const valorActual = selectFiltro.value;
+      selectFiltro.innerHTML = '<option value="" style="background-color: #ffffff; color: #495057;">Todas las categorías</option>';
+      categorias.forEach(categoria => {
+        const option = document.createElement('option');
+        option.value = categoria.nomCategoria;
+        option.textContent = categoria.nomCategoria;
+        option.style.backgroundColor = '#ffffff';
+        option.style.color = '#212529';
+        if (categoria.nomCategoria === valorActual) {
+          option.selected = true;
+        }
+        selectFiltro.appendChild(option);
+      });
+    }
+    
+    // Actualizar contador
+    const countLabel = document.getElementById('categoriasCount');
+    if (countLabel) {
+      if (categorias.length === 0) {
+        countLabel.textContent = '⚠️ (No hay categorías)';
+        countLabel.style.color = '#ff6b6b';
+    } else {
+        countLabel.textContent = `(${categorias.length} disponibles)`;
+        countLabel.style.color = '#51cf66';
+      }
+    }
+    
+    return categorias;
+  } catch (error) {
+    console.error('Error al cargar categorías:', error);
+    return [];
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Cargar categorías al iniciar la página
+  cargarCategoriasEnDropdown();
+  
+  document.getElementById('btnExportExcel').addEventListener('click', exportarExcel);
+  document.getElementById('btnExportPDF').addEventListener('click', exportarPDF);
+  document.getElementById('searchInput').addEventListener('input', filtrarTabla);
+  document.getElementById('filterCategoria').addEventListener('change', filtrarTabla);
+  document.getElementById('filterFecha').addEventListener('change', filtrarTabla);
+  document.getElementById('filterUsuario').addEventListener('input', filtrarTabla);
+  filtrarTabla();
+  
+  // Recargar categorías cuando se abre el modal de crear
+  const modalCrearReporte = document.getElementById('modalCrearReporte');
+  if (modalCrearReporte) {
+    modalCrearReporte.addEventListener('show.bs.modal', function() {
+      cargarCategoriasEnDropdown();
+    });
+  }
+  
+  // Recargar categorías cuando se abre el modal de editar
+  const modalEditarReporte = document.getElementById('modalEditarReporte');
+  if (modalEditarReporte) {
+    modalEditarReporte.addEventListener('show.bs.modal', function() {
+      cargarCategoriasEnDropdown();
+    });
+  }
+});
+</script>
+
+<!-- Estilos mejorados -->
+<style>
+:root {
+  --primary-color: #4e73df;
+  --secondary-color: #858796;
+  --success-color: #1cc88a;
+  --info-color: #36b9cc;
+  --warning-color: #f6c23e;
+  --danger-color: #e74a3b;
+  --light-color: #f8f9fc;
+  --dark-color: #5a5c69;
+  --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-success: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  --gradient-danger: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+  --gradient-info: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+  --border-radius: 0.75rem;
+}
+
+body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  margin-left: 250px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+/* Navegación lateral mejorada */
+nav {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 250px;
+  height: 100vh;
+  background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+  transform: translateX(-100%);
+  transition: 0.4s ease;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  z-index: 1000;
+}
+
+#btn-nav { display: none; }
+#btn-nav:checked ~ nav { transform: translateX(0); }
+
+.navigation {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.navigation li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navigation a {
+  color: #ecf0f1;
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.navigation a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(10px);
+  color: #fff;
+}
+
+.navigation a i {
+  margin-right: 10px;
+  width: 20px;
+  text-align: center;
+}
+
+.navigation a.active {
+  background: var(--primary-color);
+  color: #fff;
+}
+
+.logout {
+  background: var(--danger-color) !important;
+  color: #fff !important;
+}
+
+.btn-nav {
+  position: fixed;
+  left: 20px;
+  top: 20px;
+  font-size: 24px;
+  color: #fff;
+  padding: 10px 15px;
+  background: rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+  z-index: 1001;
+  transition: all 0.3s ease;
+}
+
+.btn-nav:hover {
+  background: rgba(0, 0, 0, 0.5);
+  transform: scale(1.05);
+}
+
+.btn-nav span {
+  margin-left: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Header section */
+.header-section {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.main-title {
+  color: #fff;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.1rem;
+  margin: 0.5rem 0 0 0;
+}
+
+/* Cards generales */
+.filters-card, .actions-card, .table-card, .stats-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+/* Filtros */
+.filters-header {
+  background: var(--gradient-primary);
+  color: #fff;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filters-header h3 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.filters-content {
+  padding: 1.5rem;
+}
+
+.input-group-text {
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+}
+
+.form-control, .form-select {
+  border: 1px solid #e3e6f0;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+}
+
+/* Botones de acción */
+.actions-card {
+  padding: 1.5rem;
+}
+
+.btn-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  text-decoration: none;
+  width: 100%;
+}
+
+.btn-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: #fff;
+}
+
+.btn-success {
+  background: var(--gradient-success);
+  color: #fff;
+}
+
+.btn-danger {
+  background: var(--gradient-danger);
+  color: #fff;
+}
+
+.btn-info {
+  background: var(--gradient-info);
+  color: #fff;
+}
+
+/* Tabla */
+.table-header {
+  background: var(--gradient-primary);
+  color: #fff;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.table-header h3 {
+  margin: 0;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.table-stats {
+  display: flex;
+  gap: 20px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+}
+
+.table {
+  margin: 0;
+}
+
+.table thead th {
+  background: #f8f9fc;
+  border: none;
+  padding: 1rem;
+  font-weight: 600;
+  color: var(--dark-color);
+  border-bottom: 2px solid #e3e6f0;
+}
+
+.table tbody tr {
+  transition: all 0.3s ease;
+}
+
+.table tbody tr:hover {
+  background: rgba(78, 115, 223, 0.05);
+  transform: scale(1.01);
+}
+
+.table tbody td {
+  padding: 1rem;
+  border: none;
+  border-bottom: 1px solid #e3e6f0;
+  vertical-align: middle;
+}
+
+.title-cell, .user-cell, .date-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.title-text {
+  font-weight: 500;
+  color: var(--dark-color);
+}
+
+.description-cell {
+  max-width: 200px;
+}
+
+.description-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--secondary-color);
+}
+
+.actions-cell {
+  display: flex;
+  gap: 5px;
+}
+
+.badge {
+  padding: 0.5rem 0.75rem;
+  font-weight: 500;
+  border-radius: 0.5rem;
+}
+
+/* Paginación */
+.pagination-section {
+  padding: 1rem 1.5rem;
+  background: #f8f9fc;
+}
+
+.page-link {
+  color: var(--primary-color);
+  border: 1px solid #e3e6f0;
+  margin: 0 2px;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.page-link:hover {
+  background: var(--primary-color);
+  color: #fff;
+  border-color: var(--primary-color);
+}
+
+/* Panel estadístico */
+.stats-header {
+  background: var(--gradient-primary);
+  color: #fff;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.stats-header h3 {
+  margin: 0 0 0.5rem 0;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.stats-header p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.stats-content {
+  padding: 2rem;
+}
+
+.chart-container {
+  height: 400px;
+  position: relative;
+}
+
+.stats-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.summary-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: #f8f9fc;
+  border-radius: var(--border-radius);
+  border-left: 4px solid var(--primary-color);
+  transition: all 0.3s ease;
+}
+
+.summary-item:hover {
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.summary-icon {
+  width: 50px;
+  height: 50px;
+  background: var(--gradient-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.summary-content h4 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--dark-color);
+}
+
+.summary-content p {
+  margin: 0;
+  color: var(--secondary-color);
+  font-size: 0.9rem;
+}
+
+/* Modales responsivos */
+.modal-content {
+  border-radius: var(--border-radius);
+  border: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+/* Modal de confirmación - pequeño y compacto */
+#modalConfirmacion .modal-content {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+#modalConfirmacion .modal-body {
+  padding: 1.5rem;
+  text-align: center;
+}
+
+#modalConfirmacion .alert {
+  margin-bottom: 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+}
+
+#modalConfirmacion .modal-footer {
+  padding: 1rem 1.5rem;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* Modal de edición - adaptable al contenido */
+#modalEdicion .modal-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+#modalEdicion .modal-body {
+  padding: 1.5rem;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+#modalEdicion .form-group {
+  margin-bottom: 1rem;
+}
+
+#modalEdicion .form-label {
+  font-weight: 600;
+  color: var(--dark-color);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#modalEdicion .form-control,
+#modalEdicion .form-select {
+  border-radius: 0.5rem;
+  border: 1px solid #e3e6f0;
+  padding: 0.75rem;
+  transition: all 0.3s ease;
+}
+
+#modalEdicion .form-control:focus,
+#modalEdicion .form-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+}
+
+#modalEdicion textarea.form-control {
+  resize: vertical;
+  min-height: 80px;
+}
+
+#modalEdicion .modal-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #e9ecef;
+  background: #f8f9fc;
+}
+
+/* Animaciones suaves para los modales */
+.modal.fade .modal-dialog {
+  transition: transform 0.3s ease-out;
+  transform: translate(0, -50px) scale(0.95);
+}
+
+.modal.show .modal-dialog {
+  transform: translate(0, 0) scale(1);
+}
+
+/* Efectos hover para botones de modales */
+.modal-footer .btn {
+  transition: all 0.3s ease;
+  border-radius: 0.5rem;
+  font-weight: 500;
+}
+
+.modal-footer .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.modal-footer .btn:active {
+  transform: translateY(0);
+}
+
+/* Estilos para el textarea autoajustable */
+#modalEdicion textarea.form-control {
+  transition: height 0.3s ease;
+  resize: none;
+}
+
+/* Indicador de carga para modales */
+.modal-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1050;
+}
+
+.modal-loading .spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Mejoras para el modal de confirmación */
+#modalConfirmacion .modal-content {
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Mejoras para el modal de edición */
+#modalEdicion .modal-content {
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+/* Estilos para campos de formulario con iconos */
+#modalEdicion .form-label i {
+  width: 16px;
+  text-align: center;
+  color: var(--primary-color);
+}
+
+/* Efecto de focus mejorado */
+#modalEdicion .form-control:focus,
+#modalEdicion .form-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Responsive para el textarea */
+@media (max-width: 768px) {
+  #modalEdicion textarea.form-control {
+    min-height: 60px;
+    max-height: 120px;
+  }
+}
+
+.modal-header {
+  background: var(--gradient-primary);
+  color: #fff;
+  border-bottom: none;
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.modal-title-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  margin-right: 1rem;
+}
+
+.modal-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.modal-controls {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.modal-controls .btn {
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.modal-controls .btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.modal-controls .btn:active {
+  transform: translateY(0);
+}
+
+.btn-close {
+  filter: invert(1);
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  padding: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.btn-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.modal-body {
+  flex: 1;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.iframe-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.iframe-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+}
+
+.modal-footer {
+  background: #f8f9fc;
+  border-top: 1px solid #e9ecef;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.modal-footer-info {
+  flex: 1;
+}
+
+.current-url {
+  font-size: 0.85rem;
+  color: var(--secondary-color);
+  font-family: 'Courier New', monospace;
+  word-break: break-all;
+  max-width: 400px;
+  display: inline-block;
+}
+
+.modal-footer-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Estados del modal */
+.modal-fullscreen {
+  max-width: 100vw;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+}
+
+.modal-xl {
+  max-width: 90vw;
+  width: 90vw;
+  height: 90vh;
+}
+
+/* Animaciones para los controles */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.fa-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Estilos para los select de categorías */
+.select-categorias {
+  appearance: auto;
+  -webkit-appearance: menulist;
+  -moz-appearance: menulist;
+}
+
+.select-categorias option {
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+#modalCrearReporte .select-categorias option {
+  background-color: #343a40 !important;
+  color: #ffffff !important;
+}
+
+#modalCrearReporte .select-categorias option:hover,
+#modalCrearReporte .select-categorias option:checked {
+  background-color: #4e73df !important;
+  color: #ffffff !important;
+}
+
+#modalEditarReporte .select-categorias option {
+  background-color: #ffffff !important;
+  color: #212529 !important;
+}
+
+#modalEditarReporte .select-categorias option:hover,
+#modalEditarReporte .select-categorias option:checked {
+  background-color: #667eea !important;
+  color: #ffffff !important;
+}
+
+/* Responsive para el modal */
+@media (max-width: 768px) {
+  .modal-title-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .modal-controls {
+    flex-wrap: wrap;
+  }
+  
+  .modal-controls .btn {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.8rem;
+  }
+  
+  .modal-footer {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+  
+  .current-url {
+    max-width: 100%;
+    font-size: 0.8rem;
+  }
+}
+
+/* Mejoras para el botón Ver en la tabla */
+.btn-view-report {
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  color: white;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(78, 115, 223, 0.2);
+}
+
+.btn-view-report:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(78, 115, 223, 0.4);
+  color: white;
+  background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+}
+
+.btn-view-report:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(78, 115, 223, 0.3);
+}
+
+.btn-view-report::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.6s;
+}
+
+.btn-view-report:hover::before {
+  left: 100%;
+}
+
+.btn-view-report i {
+  margin-right: 0.3rem;
+  font-size: 0.9rem;
+}
+
+/* Efecto de pulso para el botón */
+@keyframes pulse {
+  0% { box-shadow: 0 2px 8px rgba(78, 115, 223, 0.2); }
+  50% { box-shadow: 0 2px 8px rgba(78, 115, 223, 0.4), 0 0 0 4px rgba(78, 115, 223, 0.1); }
+  100% { box-shadow: 0 2px 8px rgba(78, 115, 223, 0.2); }
+}
+
+.btn-view-report:hover {
+  animation: pulse 2s infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  body {
+    margin-left: 0;
+  }
+  
+  .btn-nav {
+    position: fixed;
+    left: 10px;
+    top: 10px;
+  }
+  
+  .main-title {
+    font-size: 2rem;
+  }
+  
+  .table-responsive {
+    font-size: 0.9rem;
+  }
+  
+  .actions-cell {
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  .btn-action {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+  
+  /* Modales responsivos en móvil */
+  .modal-dialog {
+    margin: 0.5rem;
+  }
+  
+  #modalConfirmacion .modal-content {
+    max-width: calc(100vw - 1rem);
+    margin: 0;
+  }
+  
+  #modalEdicion .modal-content {
+    max-width: calc(100vw - 1rem);
+    margin: 0;
+  }
+  
+  #modalEdicion .modal-body {
+    padding: 1rem;
+    max-height: 60vh;
+  }
+  
+  #modalEdicion .form-group {
+    margin-bottom: 0.75rem;
+  }
+  
+  #modalEdicion .form-control,
+  #modalEdicion .form-select {
+    padding: 0.6rem;
+    font-size: 0.9rem;
+  }
+  
+  #modalEdicion textarea.form-control {
+    min-height: 60px;
+  }
+  
+  .modal-footer {
+    padding: 0.75rem 1rem;
+  }
+  
+  .modal-footer .btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Responsive para tablets */
+@media (min-width: 769px) and (max-width: 1024px) {
+  #modalConfirmacion .modal-content {
+    max-width: 450px;
+  }
+  
+  #modalEdicion .modal-content {
+    max-width: 700px;
+  }
+}
+
+/* Responsive para pantallas grandes */
+@media (min-width: 1025px) {
+  #modalConfirmacion .modal-content {
+    max-width: 400px;
+  }
+  
+  #modalEdicion .modal-content {
+    max-width: 600px;
+  }
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+}
+
+.filters-card, .actions-card, .table-card, .stats-card {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.filters-card { animation-delay: 0.1s; }
+.actions-card { animation-delay: 0.2s; }
+.table-card { animation-delay: 0.3s; }
+.stats-card { animation-delay: 0.4s; }
+</style>

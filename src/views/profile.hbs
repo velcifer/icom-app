@@ -1,0 +1,177 @@
+<div class="container p-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-lg border-0 rounded-4 text-center bg-gradient bg-dark text-white p-4">
+        <div class="card-body">
+          <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="avatar" class="rounded-circle mb-3" style="width: 100px; height: 100px;">
+          <h2 class="fw-bold">Hola, {{user.fullname}}</h2>
+          <p class="mb-1">Correo: <strong>{{user.email}}</strong></p>
+          <p class="text-muted">Miembro desde: {{timeago user.created_at}}</p>
+          <button class="btn btn-outline-info mt-3" onclick="abrirPopup()">
+            <i class="fas fa-key"></i> Cambiar Contraseña
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Fondo difuminado y popup animado -->
+<div class="popup-overlay" id="popupOverlay"></div>
+<div class="popup animate__animated" id="popup">
+  <h4 class="text-center">Actualizar Contraseña</h4>
+  <label for="Password">Nueva contraseña:</label>
+  <input type="text" id="Password">
+  <div class="text-end mt-2">
+    <button onclick="guardarCambios()" class="btn btn-primary btn-sm">Guardar</button>
+    <button onclick="cerrarPopup()" class="btn btn-secondary btn-sm">Cancelar</button>
+  </div>
+</div>
+
+<script>
+  function abrirPopup() {
+    const popup = document.getElementById('popup');
+    const overlay = document.getElementById('popupOverlay');
+
+    overlay.style.display = 'block';
+    popup.style.display = 'block';
+    popup.classList.remove('animate__fadeOutUp');
+    popup.classList.add('animate__fadeInDown');
+  }
+
+  function cerrarPopup() {
+    const popup = document.getElementById('popup');
+    const overlay = document.getElementById('popupOverlay');
+
+    popup.classList.remove('animate__fadeInDown');
+    popup.classList.add('animate__fadeOutUp');
+
+    setTimeout(() => {
+      popup.style.display = 'none';
+      overlay.style.display = 'none';
+    }, 500);
+  }
+
+  function guardarCambios() {
+    const password = document.getElementById('Password').value;
+    console.log("Password actualizado:", password);
+    cerrarPopup();
+  }
+</script>
+
+<style>
+@import url('https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css');
+
+body {
+  background-image: url('https://www.shutterstock.com/image-photo/big-data-technology-science-person-600nw-2256482287.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: 'Roboto', sans-serif;
+  overflow-x: hidden;
+  margin-left: 230px;
+}
+
+.popup-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 9998;
+}
+
+.popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  z-index: 9999;
+}
+
+.popup input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+nav {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 230px;
+  height: 100vh;
+  background: #29718d;
+  transform: translateX(-100%);
+  transition: 0.4s ease;
+}
+
+#btn-nav:checked ~ nav {
+  transform: translateX(0);
+}
+
+.btn-nav {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 30px;
+  padding: 8px 15px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  z-index: 10000;
+}
+
+.btn-nav:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.navigation {
+  padding: 0;
+  list-style: none;
+}
+.navigation li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+.navigation a {
+  display: block;
+  padding: 12px 20px;
+  color: white;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.navigation a:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+</style>
+
+<input type="checkbox" id="btn-nav">
+<label for="btn-nav" class="btn-nav">
+  <i class="fas fa-bars"></i>
+</label>
+<nav>
+  <ul class="navigation">
+    <li class="text-light text-center mt-3">User Activo</li>
+    <li class="text-light text-center mb-3">{{user.fullname}}</li>
+    <li><a href="#"><img src="./img/logo2.png" style="width: 20px;"> ICOM</a></li>
+    <li><a href="/links"><i class="fas fa-home"></i> Inicio</a></li>
+    <li><a href="/profile"><i class="fas fa-user"></i> Usuario</a></li>
+    <li><a href="/links"><i class="fas fa-table"></i> Ver Reportes</a></li>
+    <li><a href="/links/add"><i class="fas fa-plus"></i> Crear Reporte</a></li>
+    <li><a href="#"><i class="fas fa-cube"></i> Generar Cubo</a></li>
+    <li><a href="#"><i class="fas fa-cog"></i> Soporte</a></li>
+    <li><a href="/signup"><i class="fas fa-cogs"></i> Configuración</a></li>
+    <li><a href="/logout" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+  </ul>
+</nav>

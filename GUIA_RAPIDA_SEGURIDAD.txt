@@ -1,0 +1,183 @@
+═══════════════════════════════════════════════════════════════════════
+  🔐 GUÍA RÁPIDA - ENCRIPTACIÓN DE CREDENCIALES (5 MINUTOS)
+═══════════════════════════════════════════════════════════════════════
+
+📌 ¿QUÉ ES ESTO?
+
+Un sistema para ENCRIPTAR tus contraseñas y credenciales de MySQL
+antes de subirlas a cPanel. Así, aunque alguien vea tus archivos,
+no podrá ver tus credenciales reales.
+
+═══════════════════════════════════════════════════════════════════════
+
+🚀 INICIO RÁPIDO (3 PASOS)
+
+1️⃣  ENCRIPTAR (en tu computadora)
+   
+   Ejecuta:
+   > node encriptar-credenciales.js
+   
+   Responde las preguntas:
+   - ¿Generar contraseña maestra? → s
+   - Database Host: db-instancia-icom.cd6kcym6upni.us-east-2.rds.amazonaws.com
+   - Database User: admin
+   - Database Password: rooticom
+   - Database Name: linksdb
+   - SECRET: (genera uno con: node generar-secret.js)
+   
+   ✅ Se crea: .env.encrypted
+   ✅ Se crea: .master-password.txt (guárdalo en lugar SEGURO)
+
+2️⃣  SUBIR A CPANEL
+   
+   Sube estos archivos:
+   ✅ src/ (toda la carpeta)
+   ✅ package.json
+   ✅ package-lock.json
+   ✅ .env.encrypted (renómbralo a .env en el servidor)
+   ✅ .htaccess
+   
+   NO subas:
+   ❌ .master-password.txt (es solo para tu referencia)
+
+3️⃣  CONFIGURAR EN CPANEL
+   
+   - Ve a: Setup Node.js App
+   - Click en tu aplicación
+   - En "Environment variables" agrega:
+     * Variable name: MASTER_PASSWORD
+     * Variable value: [pega el contenido de .master-password.txt]
+   - Click "Save"
+   - Click "Restart" la aplicación
+   
+   ✅ ¡Listo! La app desencripta automáticamente
+
+═══════════════════════════════════════════════════════════════════════
+
+📊 COMPARACIÓN
+
+SIN ENCRIPTACIÓN (.env normal):
+┌────────────────────────────────────────────────────────────────────┐
+│ DATABASE_PASSWORD=rooticom                                         │
+│ SECRET=mi_secret_key                                               │
+└────────────────────────────────────────────────────────────────────┘
+❌ Cualquiera que vea el archivo ve tus contraseñas
+
+CON ENCRIPTACIÓN (.env encriptado):
+┌────────────────────────────────────────────────────────────────────┐
+│ ENCRYPTION_ENABLED=true                                            │
+│ DATABASE_PASSWORD=9f8e7d6c5b4a3f2e:1d2c3b4a5f6e7d8c9a0b1f2e...    │
+│ SECRET=6e5d4c3b2a1f0e9d:8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a3f...       │
+└────────────────────────────────────────────────────────────────────┘
+✅ Tus contraseñas están protegidas con AES-256-CBC
+
+═══════════════════════════════════════════════════════════════════════
+
+🔧 SCRIPTS DISPONIBLES
+
+1. encriptar-credenciales.js
+   → Encripta TODAS tus credenciales de una vez
+   → Úsalo la primera vez o para re-encriptar todo
+
+2. encriptar-valor-rapido.js
+   → Encripta UN solo valor
+   → Útil cuando necesitas agregar/cambiar una credencial
+
+3. desencriptar-valor.js
+   → Desencripta un valor para verificar
+   → Útil para confirmar que encriptaste correctamente
+
+4. generar-secret.js
+   → Genera claves SECRET seguras
+   → Úsalo antes de encriptar
+
+═══════════════════════════════════════════════════════════════════════
+
+🎯 CÓMO FUNCIONA
+
+1. En tu computadora LOCAL:
+   ┌─────────────────────────────────────────────────────────────────┐
+   │  rooticom → [ENCRIPTAR] → 9f8e7d6c5b4a3f2e:1d2c3b4a...        │
+   └─────────────────────────────────────────────────────────────────┘
+   
+2. Subes el archivo .env con valores ENCRIPTADOS
+
+3. En el SERVIDOR:
+   ┌─────────────────────────────────────────────────────────────────┐
+   │  9f8e7d6c5b4a3f2e:1d2c3b4a... → [DESENCRIPTAR] → rooticom     │
+   └─────────────────────────────────────────────────────────────────┘
+   
+4. Tu app funciona normal con las credenciales desencriptadas
+
+═══════════════════════════════════════════════════════════════════════
+
+⚠️  IMPORTANTE
+
+✅ HACER:
+  - Guarda la MASTER_PASSWORD en un lugar seguro
+  - Elimina .master-password.txt después de copiar la contraseña
+  - Configura MASTER_PASSWORD en cPanel (Environment variables)
+  - NO pongas MASTER_PASSWORD en el archivo .env
+
+❌ NO HACER:
+  - NO subas .master-password.txt al servidor
+  - NO pongas MASTER_PASSWORD dentro del archivo .env
+  - NO compartas la MASTER_PASSWORD por email/chat
+  - NO comitees credenciales a Git
+
+═══════════════════════════════════════════════════════════════════════
+
+🐛 SOLUCIÓN DE PROBLEMAS
+
+❌ Error: "MASTER_PASSWORD no encontrado"
+   → Configura MASTER_PASSWORD en cPanel > Environment variables
+
+❌ Error: "Error al desencriptar"
+   → Verifica que la MASTER_PASSWORD en cPanel sea la correcta
+   → Revisa .master-password.txt local
+
+❌ La app no conecta a la BD
+   → Verifica que ENCRYPTION_ENABLED=true esté en .env
+   → Revisa los logs: cPanel > Setup Node.js App > Show Logs
+
+═══════════════════════════════════════════════════════════════════════
+
+📚 DOCUMENTACIÓN COMPLETA
+
+Para más detalles, lee:
+→ SEGURIDAD_CREDENCIALES.md (guía completa con ejemplos)
+
+═══════════════════════════════════════════════════════════════════════
+
+✅ CHECKLIST
+
+- [ ] Ejecuté: node encriptar-credenciales.js
+- [ ] Guardé la MASTER_PASSWORD en lugar seguro
+- [ ] Se creó .env.encrypted
+- [ ] Eliminé .master-password.txt de mi computadora
+- [ ] Subí .env.encrypted al servidor
+- [ ] Lo renombré a .env en el servidor
+- [ ] Configuré MASTER_PASSWORD en cPanel > Environment variables
+- [ ] Reinicié la aplicación
+- [ ] Probé que funciona en el navegador
+
+═══════════════════════════════════════════════════════════════════════
+
+🎉 BENEFICIOS
+
+✅ Seguridad: AES-256-CBC (nivel bancario)
+✅ Fácil de usar: desencriptación automática
+✅ Sin cambios en tu código: todo funciona igual
+✅ Protección: aunque vean .env, no ven las credenciales reales
+✅ Flexible: puedes usar con o sin encriptación
+
+═══════════════════════════════════════════════════════════════════════
+
+Tiempo estimado: 5 minutos
+Nivel de seguridad: ⭐⭐⭐⭐⭐ (Alto)
+Complejidad: ⭐⭐⭐☆☆ (Media)
+
+═══════════════════════════════════════════════════════════════════════
+
+
+

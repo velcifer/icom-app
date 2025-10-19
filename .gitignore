@@ -1,0 +1,10 @@
+node_modules
+pnpm-lock.yaml
+
+# environemnt variables
+.env
+.env.encrypted
+.master-password.txt
+
+# dist
+dist

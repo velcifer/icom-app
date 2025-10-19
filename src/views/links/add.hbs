@@ -1,0 +1,114 @@
+<style>
+body {
+  background-image: url('https://t4.ftcdn.net/jpg/02/86/04/23/360_F_286042362_shTRGf8RYV4KYgXShtp6dpFIlFd5ckvL.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  margin: 0;
+  padding: 60px;
+  font-family: 'Roboto', sans-serif;
+}
+
+.container {
+  background-color: rgba(0, 0, 0, 0.7);
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  max-width: 600px;
+}
+
+h1 {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+label {
+  color: #ffffff;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+input, textarea, select {
+  background-color: #2c2c2c;
+  color: #ffffff;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+button {
+  background-color: #28a745;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+button:hover {
+  background-color: #218838;
+}
+
+a.button-link {
+  background-color: #dc3545;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-block;
+  margin-top: 10px;
+}
+
+a.button-link:hover {
+  background-color: #c82333;
+}
+</style>
+
+<div class="container">
+  <form action="/links/add" method="POST">
+    <h1>Crear nuevo Reporte</h1>
+
+    <label for="title">Agrega un título:</label>
+    <input type="text" name="title" placeholder="Título" required />
+
+    <label for="nomCategoria">Selecciona una categoría:</label>
+    <select name="nomCategoria" id="categoriaSelect" required>
+      <option value="">Seleccione una categoría</option>
+      {{#each categorias}}
+        <option value="{{nomCategoria}}">{{nomCategoria}}</option>
+      {{/each}}
+    </select>
+    
+    {{#if error}}
+    <div style="color: red; margin-top: 10px;">
+      Error: {{error}}
+    </div>
+    {{/if}}
+    
+    <!-- Debug info -->
+    {{#if debug}}
+    <div style="display: none;">
+      Debug: <pre>{{debug}}</pre>
+    </div>
+    {{/if}}
+
+    <label for="url">Website:</label>
+    <input type="url" name="url" placeholder="URL" required />
+
+    <label for="description">Agrega una descripción:</label>
+    <textarea name="description" rows="3" placeholder="Descripción del reporte"></textarea>
+
+    <button type="submit">Guardar</button>
+    <a href="/links" class="button-link">Regresar</a>
+  </form>
+</div>
+
+
+

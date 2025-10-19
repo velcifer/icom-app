@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Visual</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-image: url('https://cdn.futura-sciences.com/sources/images/data-analyst-data-scientist-formation-metier.jpeg');
+      background-size: cover;
+      margin-left: 230px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+    }
+
+    nav {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 250px;
+      height: 100vh;
+      background: #29718d;
+      transform: translateX(-100%);
+      transition: 0.4s ease;
+    }
+
+    #btn-nav {
+      display: none;
+    }
+
+    #btn-nav:checked ~ nav {
+      transform: translateX(0);
+    }
+
+    .navigation li {
+      list-style: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .navigation a {
+      color: #fff;
+      display: block;
+      padding: 10px;
+      text-decoration: none;
+    }
+
+    .navigation a:hover {
+      transform: translateX(10%);
+    }
+
+    .btn-nav {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 30px;
+      color: #fff;
+      padding: 6.5px 15px;
+      background: rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      z-index: 999;
+    }
+
+    .btn-nav:hover {
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .main-content {
+      padding: 40px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .paneles {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      width: 240px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      text-align: center;
+      backdrop-filter: blur(5px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 12px 25px rgba(0, 255, 255, 0.4);
+    }
+
+    .card i {
+      font-size: 40px;
+      margin-bottom: 15px;
+      color: #00ffff;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .card a.btn {
+      background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+      border: none;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 10px 20px;
+      width: 100%;
+      max-width: 100%;
+      display: block;
+      margin-top: 15px;
+      text-transform: none;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card a.btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+      transition: left 0.4s;
+    }
+
+    .card a.btn:hover {
+      background: linear-gradient(135deg, #357abd 0%, #4a90e2 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(74, 144, 226, 0.4);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .card a.btn:hover::before {
+      left: 100%;
+    }
+
+    .card a.btn:active {
+      transform: translateY(0);
+    }
+
+    .carousel-container {
+      width: 80%;
+      max-width: 900px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    }
+
+    .carousel-inner img {
+      max-height: 420px;
+      object-fit: cover;
+    }
+
+    /* Estilos para el carrusel de categorías */
+    .categorias-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto 40px auto;
+    }
+
+    #carouselCategorias {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .categoria-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .categoria-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: left 0.6s;
+    }
+
+    .categoria-card:hover::before {
+      left: 100%;
+    }
+
+    .categoria-icon {
+      margin-bottom: 25px;
+    }
+
+    .categoria-icon i {
+      font-size: 60px;
+      color: #00ffff;
+      text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+      transition: all 0.3s ease;
+    }
+
+    .categoria-card:hover .categoria-icon i {
+      transform: scale(1.1);
+      text-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+    }
+
+    .categoria-content h3 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .categoria-content p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .categoria-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 50px;
+      padding: 15px 35px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .categoria-btn:hover {
+      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .categoria-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .categoria-btn:hover::before {
+      left: 100%;
+    }
+
+    /* Controles del carrusel */
+    .carousel-control-prev,
+    .carousel-control-next {
+      width: 60px;
+      height: 60px;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .carousel-control-prev:hover,
+    .carousel-control-next:hover {
+      background: rgba(0, 0, 0, 0.8);
+      border-color: rgba(255, 255, 255, 0.6);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .carousel-control-prev {
+      left: 20px;
+    }
+
+    .carousel-control-next {
+      right: 20px;
+    }
+
+    /* Indicadores del carrusel */
+    .carousel-indicators {
+      bottom: 20px;
+    }
+
+    .carousel-indicators button {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.5);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      margin: 0 5px;
+      transition: all 0.3s ease;
+    }
+
+    .carousel-indicators button.active {
+      background-color: #00ffff;
+      border-color: #00ffff;
+      transform: scale(1.2);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .categoria-card {
+        padding: 30px 20px;
+        min-height: 350px;
+      }
+
+      .categoria-content h3 {
+        font-size: 2rem;
+      }
+
+      .categoria-content p {
+        font-size: 1rem;
+      }
+
+      .categoria-btn {
+        padding: 12px 25px;
+        font-size: 1rem;
+      }
+
+      .carousel-control-prev,
+      .carousel-control-next {
+        width: 50px;
+        height: 50px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .categoria-card {
+        padding: 25px 15px;
+        min-height: 300px;
+      }
+
+      .categoria-content h3 {
+        font-size: 1.8rem;
+      }
+
+      .categoria-icon i {
+        font-size: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <input type="checkbox" id="btn-nav">
+  <label for="btn-nav" class="btn-nav">
+    <i class="fas fa-bars"> Menu</i>
+  </label>
+  <nav>
+    <ul class="navigation">
+      <li class="nav-item"><a class="nav-link active" href="/links"><i class="fas fa-home"></i> Inicio</a></li>
+      <li class="nav-item"><a class="nav-link" href="/profile"><i class="fas fa-address-book"></i> Usuario</a></li>
+      <li class="nav-item"><a class="nav-link" href="/links"><i class="fas fa-address-book"></i> Ver Reportes</a></li>
+      <li class="nav-item"><a class="nav-link" href="/links/add"><i class="fas fa-edit"></i> Crear un Reporte</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" onclick="abrirModalCrearCategoria(); return false;"><i class="fas fa-plus-circle"></i> Crear Categoría</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" onclick="abrirModalEditarCategorias(); return false;"><i class="fas fa-eye"></i> Ver Categorías</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" onclick="abrirModalCrearPerfil(); return false;"><i class="fas fa-user-plus"></i> Crear Perfil</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" onclick="abrirModalVerPerfiles(); return false;"><i class="fas fa-eye"></i>Ver Perfiles</a></li>
+      <li class="nav-item"><a class="nav-link" href="/links/Inicio"><i class="fas fa-cube"></i> Generar Cubo</a></li>
+      <li class="nav-item"><a class="nav-link" href="/logout"><i class="fas fa-cog"></i> Soporte</a></li>
+      <li class="nav-item"><a class="nav-link" href="/signup"><i class="fas fa-cogs"></i> Configuración</a></li>
+      <li><a href="/logout" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    <!-- Mensajes de éxito/error -->
+    {{#if success}}
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fas fa-check-circle me-2"></i>{{success}}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {{/if}}
+    
+    {{#if error}}
+      <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i>{{error}}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {{/if}}
+
+    <!-- Carrusel de Categorías -->
+    <div class="categorias-container">
+      {{#if categorias}}
+        <div id="carouselCategorias" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+          <div class="carousel-inner">
+            {{#each categorias}}
+              <div class="carousel-item {{#if @first}}active{{/if}}">
+                <div class="categoria-card">
+                  <div class="categoria-icon">
+                    <i class="fas fa-chart-bar"></i>
+                  </div>
+                  <div class="categoria-content">
+                    <h3>{{nomCategoria}}</h3>
+                    <p>Reportes del área {{nomCategoria}}</p>
+                    <a href="/links?categoria={{nomCategoria}}" class="btn btn-primary categoria-btn">
+                      <i class="fas fa-eye me-2"></i>Ver {{nomCategoria}}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            {{/each}}
+          </div>
+          
+          <!-- Indicadores -->
+          <div class="carousel-indicators">
+            {{#each categorias}}
+              <button type="button" data-bs-target="#carouselCategorias" data-bs-slide-to="{{@index}}" {{#if @first}}class="active"{{/if}} aria-current="{{#if @first}}true{{else}}false{{/if}}" aria-label="Categoría {{@index}}"></button>
+            {{/each}}
+          </div>
+          
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselCategorias" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselCategorias" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+          </button>
+        </div>
+      {{else}}
+        <!-- Paneles por defecto si no hay categorías -->
+        <div class="paneles">
+          <div class="card">
+            <i class="fas fa-laptop-code"></i>
+            <h3>Finanzas</h3>
+            <p>Reportes del área financiera.</p>
+            <a class="btn btn-primary w-100" href="/links">Ver Finanzas</a>
+          </div>
+          <div class="card">
+            <i class="fab fa-wordpress"></i>
+            <h3>Comercial</h3>
+            <p>Reportes del área comercial.</p>
+            <a class="btn btn-primary w-100" href="/links">Ver Comercial</a>
+          </div>
+        </div>
+      {{/if}}
+    </div>
+
+    <div class="carousel-container">
+      <div id="carouselTecnologia" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="https://www.becas-santander.com/es/blog/tecnologia-emergente/_jcr_content/root/container/responsivegrid/image_178300913_copy_1691785681.coreimg.jpeg/1685727559881/tecnologia-emergente-2.jpeg" class="d-block w-100" alt="tech1">
+          </div>
+          <div class="carousel-item">
+            <img src="https://nipconf.com/wp-content/uploads/2022/09/primeira-tecnologia-2.jpg" class="d-block w-100" alt="tech2">
+          </div>
+          <div class="carousel-item">
+            <img src="https://cdn-3.expansion.mx/dims4/default/c607836/2147483647/strip/true/crop/1407x739+0+3/resize/1200x630!/format/jpg/quality/80/?url=https:%2F%2Fcdn-3.expansion.mx%2F91%2Ff4%2F632af23743ef91cc9f80c9231a85%2Finnovacion-tecnologia.jpg" class="d-block w-100" alt="tech3">
+          </div>
+          <div class="carousel-item">
+            <img src="https://img.freepik.com/fotos-premium/dedo-humano-tocando-red-conexiones-digitales-brillantes-sobre-fondo-oscuro_407474-45748.jpg" class="d-block w-100">
+          </div>
+          <div class="carousel-item">
+            <img src="https://lasillarota.com/u/fotografias/m/2022/9/28/f1280x720-353434_485109_5050.jpeg" class="d-block w-100">
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselTecnologia" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselTecnologia" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal para crear categoría -->
+  <div class="modal fade" id="modalCrearCategoria" tabindex="-1" aria-labelledby="modalCrearCategoriaLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark text-white">
+        <div class="modal-header border-secondary">
+          <h5 class="modal-title" id="modalCrearCategoriaLabel">
+            <i class="fas fa-plus-circle text-success me-2"></i>Crear Nueva Categoría
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="formCrearCategoria" method="POST" action="/categorias/crear">
+            <div class="form-group mb-3">
+              <label for="codCategoria" class="form-label">
+                <i class="fas fa-code me-2"></i>Código de Categoría:
+              </label>
+              <input
+                type="text"
+                id="codCategoria"
+                name="codCategoria"
+                class="form-control bg-dark text-light"
+                placeholder="Ej: CAT001"
+                maxlength="15"
+                required
+              />
+            </div>
+            <div class="form-group mb-3">
+              <label for="nomCategoria" class="form-label">
+                <i class="fas fa-tag me-2"></i>Nombre de Categoría:
+              </label>
+              <input
+                type="text"
+                id="nomCategoria"
+                name="nomCategoria"
+                class="form-control bg-dark text-light"
+                placeholder="Ej: Marketing"
+                maxlength="20"
+                required
+              />
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer border-secondary">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="fas fa-times me-2"></i>Cancelar
+          </button>
+          <button type="button" class="btn btn-success" onclick="guardarCategoria()">
+            <i class="fas fa-save me-2"></i>Guardar Categoría
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal para editar categorías -->
+  <div class="modal fade" id="modalEditarCategorias" tabindex="-1" aria-labelledby="modalEditarCategoriasLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content bg-dark text-white">
+        <div class="modal-header border-secondary">
+      
+        </div>
+        <div class="modal-body">
+          <div class="table-responsive">
+            <table class="table table-dark table-bordered text-white">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Código</th>
+                  <th>Nombre</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaCategorias">
+                <!-- Las categorías se cargarán dinámicamente -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="modal-footer border-secondary">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="fas fa-times me-2"></i>Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal para crear perfil -->
+  <div class="modal fade" id="modalCrearPerfil" tabindex="-1" aria-labelledby="modalCrearPerfilLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark text-white">
+        <div class="modal-header border-secondary">
+          <h5 class="modal-title" id="modalCrearPerfilLabel">
+            <i class="fas fa-user-plus text-info me-2"></i>Crear Nuevo Perfil
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="formCrearPerfil" method="POST" action="/perfiles/crear">
+            <div class="form-group mb-3">
+              <label for="codPerfil" class="form-label">
+                <i class="fas fa-code me-2"></i>Código de Perfil:
+              </label>
+              <input
+                type="text"
+                id="codPerfil"
+                name="codPerfil"
+                class="form-control bg-dark text-light"
+                placeholder="Ej: PER001"
+                maxlength="15"
+                required
+              />
+            </div>
+            <div class="form-group mb-3">
+              <label for="nombrePerfil" class="form-label">
+                <i class="fas fa-user me-2"></i>Nombre de Perfil:
+              </label>
+              <input
+                type="text"
+                id="nombrePerfil"
+                name="nombrePerfil"
+                class="form-control bg-dark text-light"
+                placeholder="Ej: Administrador"
+                maxlength="15"
+                required
+              />
+            </div>
+            <div class="form-group mb-3">
+              <label for="codCliente" class="form-label">
+                <i class="fas fa-building me-2"></i>Código de Cliente:
+              </label>
+              <input
+                type="text"
+                id="codCliente"
+                name="codCliente"
+                class="form-control bg-dark text-light"
+                placeholder="Ej: CLI001"
+                maxlength="15"
+                required
+              />
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer border-secondary">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="fas fa-times me-2"></i>Cancelar
+          </button>
+          <button type="button" class="btn btn-info" onclick="guardarPerfil()">
+            <i class="fas fa-save me-2"></i>Guardar Perfil
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+ <!-- Modal para ver perfiles -->
+<!-- Modal para ver perfiles (grilla solo visible en el modal) -->
+<div class="modal fade" id="modalVerPerfiles" tabindex="-1" aria-labelledby="modalVerPerfilesLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-header border-secondary">
+          <h5 class="modal-title" id="modalVerPerfilesLabel">
+            <i class="fas fa-eye text-primary me-2"></i>Ver Perfiles
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="table-responsive">
+          <table class="table table-dark table-bordered text-white">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Cliente</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaPerfiles">
+              <!-- Los perfiles se cargarán dinámicamente -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer border-secondary">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          <i class="fas fa-times me-2"></i>Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Codigo nuevo fin  -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function abrirModalCrearCategoria() {
+      const modal = new bootstrap.Modal(document.getElementById('modalCrearCategoria'));
+      modal.show();
+    }
+
+    function abrirModalEditarCategorias() {
+      cargarCategorias();
+      const modal = new bootstrap.Modal(document.getElementById('modalEditarCategorias'));
+      modal.show();
+    }
+
+
+    function abrirModalCrearPerfil() {
+      const modal = new bootstrap.Modal(document.getElementById('modalCrearPerfil'));
+      modal.show();
+    }
+
+    /*function abrirModalVerPerfiles() {
+      const modal = new bootstrap.Modal(document.getElementById('modalVerPerfiles'));
+      modal.show();
+    }*/
+
+    function guardarCategoria() {
+      const codCategoria = document.getElementById('codCategoria').value.trim();
+      const nomCategoria = document.getElementById('nomCategoria').value.trim();
+      
+      if (!codCategoria || !nomCategoria) {
+        alert('Por favor, completa todos los campos');
+        return;
+      }
+      
+      document.getElementById('formCrearCategoria').submit();
+    }
+
+    function guardarPerfil() {
+      const codPerfil = document.getElementById('codPerfil').value.trim();
+      const nombrePerfil = document.getElementById('nombrePerfil').value.trim();
+      const codCliente = document.getElementById('codCliente').value.trim();
+      
+      if (!codPerfil || !nombrePerfil || !codCliente) {
+        alert('Por favor, completa todos los campos');
+        return;
+      }
+      
+      document.getElementById('formCrearPerfil').submit();
+    }
+
+    async function cargarCategorias() {
+      try {
+        const response = await fetch('/categorias/listar');
+        const categorias = await response.json();
+        
+        const tbody = document.getElementById('tablaCategorias');
+        tbody.innerHTML = '';
+        
+        categorias.forEach(categoria => {
+          const row = `
+            <tr>
+              <td>${categoria.id}</td>
+              <td>${categoria.codCategoria}</td>
+              <td>${categoria.nomCategoria}</td>
+              <td>
+                <button class="btn btn-danger btn-sm" onclick="eliminarCategoria(${categoria.id})">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+          `;
+          tbody.innerHTML += row;
+        });
+      } catch (error) {
+        console.error('Error al cargar categorías:', error);
+      }
+    }
+
+    function editarCategoria(id) {
+      // Implementar edición de categoría
+      console.log('Editar categoría:', id);
+    }
+
+    function eliminarCategoria(id) {
+      if (confirm('¿Estás seguro de que deseas eliminar esta categoría?')) {
+        fetch(`/categorias/eliminar/${id}`, { method: 'DELETE' })
+          .then(response => response.json())
+          .then(data => {
+            if (data.success) {
+              cargarCategorias();
+              alert('Categoría eliminada correctamente');
+            } else {
+              alert('Error al eliminar la categoría');
+            }
+          })
+          .catch(error => {
+            console.error('Error:', error);
+            alert('Error al eliminar la categoría');
+          });
+      }
+    }
+
+     // ---- Funciones Perfiles ----
+    function abrirModalVerPerfiles() {
+      cargarPerfilesSoloEliminar();
+      const modal = new bootstrap.Modal(document.getElementById('modalVerPerfiles'));
+      modal.show();
+    }
+
+    function cargarPerfilesSoloEliminar() {
+      fetch('/perfiles/listar')
+        .then(res => res.json())
+        .then(data => {
+          const tbody = document.getElementById('tablaPerfiles');
+          tbody.innerHTML = '';
+          data.forEach(perfil => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>${perfil.id}</td>
+              <td>${perfil.codPerfil}</td>
+              <td>${perfil.nombrePerfil}</td>
+              <td>${perfil.codCliente}</td>
+              <td>
+                <button class="btn btn-danger btn-sm" onclick="eliminarPerfil(${perfil.id})">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </td>
+            `;
+            tbody.appendChild(tr);
+          });
+        });
+    }
+
+    function eliminarPerfil(id) {
+      if (confirm('¿Eliminar este perfil?')) {
+        fetch(`/perfiles/eliminar/${id}`, { method: 'DELETE' })
+          .then(() => cargarPerfilesSoloEliminar());
+      }
+    }
+
+
+
+  
+  </script>
+</body>
+</html>
